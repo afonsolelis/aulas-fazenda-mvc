@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fazendas Cadastradas</title>
+  <style>
+    body { font-family: sans-serif; max-width: 860px; margin: 40px auto; padding: 0 16px; }
+    h1 { margin-bottom: 4px; }
+    .actions { margin-bottom: 24px; }
+    .actions a { display: inline-block; padding: 10px 20px; background: #2563eb; color: #fff; text-decoration: none; border-radius: 4px; }
+    .actions a:hover { background: #1d4ed8; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #f1f5f9; text-align: left; padding: 10px 12px; border-bottom: 2px solid #e2e8f0; }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    tr:last-child td { border-bottom: none; }
+    .empty { color: #64748b; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Fazendas Cadastradas</h1>
+
+  <div class="actions">
+    <a href="/fazendas/novo">+ Nova Fazenda</a>
+  </div>
+
+  <% if (fazendas.length === 0) { %>
+    <p class="empty">Nenhuma fazenda cadastrada ainda.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nome</th>
+          <th>Proprietário</th>
+          <th>Área (ha)</th>
+          <th>Cidade</th>
+          <th>Estado</th>
+          <th>Cadastrado em</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% fazendas.forEach(function(f) { %>
+          <tr>
+            <td><%= f.id %></td>
+            <td><%= f.nome %></td>
+            <td><%= f.proprietario %></td>
+            <td><%= Number(f.area_hectares).toLocaleString('pt-BR') %></td>
+            <td><%= f.cidade %></td>
+            <td><%= f.estado %></td>
+            <td><%= new Date(f.created_at).toLocaleDateString('pt-BR') %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</body>
+</html>
